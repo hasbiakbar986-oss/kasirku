@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KasirKu - Sistem Pemesanan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>KasirKu</h2>
+    <p class="subtitle">Sistem Pemesanan</p>
+
+    <nav>
+        <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+        <button class="nav-btn" data-page="menu">🍔 Daftar Menu</button>
+        <button class="nav-btn" data-page="transaksi">🛒 Pemesanan</button>
+        <button class="nav-btn" data-page="riwayat">📋 Riwayat Pesanan</button>
+    </nav>
+
+    <p class="sidebar-footer">KasirKu v1.0</p>
+</div>
+
+<main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+        <h1>Dashboard</h1>
+        <p>Selamat datang di sistem kasir.</p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>Total Pesanan</span>
+                <h2 id="totalPesanan">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Pendapatan</span>
+                <h2 id="totalPendapatan">Rp0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Pesanan Terakhir</span>
+                <h2 id="pesananTerakhir">-</h2>
+            </div>
+        </div>
+
+        <div class="welcome-card">
+            <h2>Selamat Bekerja!</h2>
+            <p>Kelola menu, transaksi, dan riwayat pemesanan melalui sistem ini.</p>
+            <button onclick="pindahHalaman('transaksi')">
+                Mulai Pemesanan
+            </button>
+        </div>
+    </section>
+
+    <!-- DAFTAR MENU -->
+    <section id="menu" class="page">
+        <h1>Daftar Menu</h1>
+        <p>Daftar makanan dan minuman yang tersedia.</p>
+
+        <div class="menu-grid" id="daftarMenu"></div>
+    </section>
+
+    <!-- PEMESANAN -->
+    <section id="transaksi" class="page">
+        <h1>Pemesanan</h1>
+        <p>Pilih menu dan lakukan pembayaran.</p>
+
+        <div class="order-layout">
+
+            <div class="menu-panel">
+                <h3>Pilih Menu</h3>
+
+                <input
+                    type="text"
+                    id="cariMenu"
+                    placeholder="Cari nama menu..."
+                >
+
+                <div class="menu-grid" id="menuTransaksi"></div>
+            </div>
+
+            <div class="cart-panel">
+                <h3>Keranjang Pesanan</h3>
+
+                <div id="keranjang">
+                    <p class="empty">Belum ada pesanan.</p>
+                </div>
+
+                <hr>
+
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">Rp0</strong>
+                </div>
+
+                <div class="total-row grand-total">
+                    <span>Total Harga</span>
+                    <strong id="totalHarga">Rp0</strong>
+                </div>
+
+                <label for="metodePembayaran">Metode Pembayaran</label>
+                <select id="metodePembayaran">
+                    <option value="Tunai">Tunai</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                </select>
+
+                <div id="bagianTunai">
+                    <label for="uangBayar">Uang Pembayaran</label>
+                    <input
+                        type="number"
+                        id="uangBayar"
+                        placeholder="Masukkan nominal uang"
+                        min="0"
+                    >
+
+                    <div class="total-row">
+                        <span>Kembalian</span>
+                        <strong id="kembalian">Rp0</strong>
+                    </div>
+                </div>
+
+                <label for="namaPelanggan">Nama Pelanggan (Opsional)</label>
+                <input
+                    type="text"
+                    id="namaPelanggan"
+                    placeholder="Masukkan nama pelanggan"
+                >
+
+                <button class="checkout-btn" id="btnBayar">
+                    Proses Pembayaran
+                </button>
+
+                <button class="clear-btn" onclick="kosongkanKeranjang()">
+                    Kosongkan Keranjang
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RIWAYAT PESANAN -->
+    <section id="riwayat" class="page">
+        <h1>Riwayat Pemesanan</h1>
+        <p>Daftar transaksi yang telah dilakukan.</p>
+
+        <div class="history-summary">
+            <h3 id="jumlahRiwayat">0 Transaksi</h3>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No. Antrean</th>
+                        <th>Nama Pelanggan</th>
+                        <th>Menu</th>
+                        <th>Total</th>
+                        <th>Pembayaran</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelRiwayat">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- NOTIFIKASI / STRUK -->
+<div id="modalStruk" class="modal">
+    <div class="modal-content">
+        <h2>Pembayaran Berhasil!</h2>
+        <div id="isiStruk"></div>
+        <button class="print-btn" onclick="cetakNota()">
+            🖨️ Cetak Nota
+        </button>
+        <button class="close-receipt-btn" onclick="tutupStruk()">Selesai</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
